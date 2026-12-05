@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opengym-nl",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+
+  // Static landing page; the Worker only runs first for the API.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Requires Email Routing on opengym.nl. Without a restriction this binding can only
+  // send to addresses verified in Email Routing (free on every plan).
+  // The recipient is the secret INVITE_TO (set in the dashboard, never in this repo).
+  "send_email": [
+    { "name": "INVITE_MAIL" }
+  ],
+
+  "vars": {
+    "INVITE_FROM": "noreply@opengym.nl",
+    "ALLOWED_ORIGINS": "https://opengym.nl,https://www.opengym.nl"
+  }
+
+  // Optional: max 5 requests per minute per IP.
+  // ,"ratelimits": [
+  //   { "name": "INVITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  // ]
+}
